@@ -9,15 +9,22 @@ nums = [10, 20, 30]
 nums[0] = 99                      # lists CAN be changed in place
 print(nums)
 
+# [99, 20, 30]
+
+
 mixed = [1, "two", 3.0, [4, 5]]   # any types, even a list inside a list
 print(mixed[3][1], len(mixed))
+
+#5 4
 
 a = [1, 2, 3]
 b = a                             # b is the SAME list, not a copy
 b.append(4)
 print(a, b, a is b)
 
-c = a[:]                          # a slice makes a NEW list (a copy)
+## VVIP : makes a NEW list
+c = a[:]
+print(a,c, a is c)                          # a slice makes a NEW list (a copy)
 c.append(5)
 print(a, c, a is c)
 
@@ -144,6 +151,30 @@ try:
 except TypeError as e:
     print("TypeError:", e)
 
+# [99, 20, 30]
+# 5 4
+# [1, 2, 3, 4] [1, 2, 3, 4] True
+# [1, 2, 3, 4] [1, 2, 3, 4, 5] False
+# ['a', 'b', 'c']
+# ['a', 'b', 'c', 'd', 'e']
+# ['a', 'b', 'c', 'd', 'e', ['x', 'y']]
+# ['start', 'a', 'b', 'c', 'd', 'e', ['x', 'y']]
+# ['start', 'a', 'c', 'd', 'e', ['x', 'y']]
+# ['x', 'y'] ['start', 'a', 'c', 'd', 'e']
+# start ['a', 'c', 'd', 'e']
+# 1 1
+# ValueError: list.remove(x): x not in list
+# None
+# None [60, 70, 82, 95]
+# [60, 70, 82, 95] [70, 95, 82, 60]
+# [95, 82, 70, 60]
+# ['fig', 'kiwi', 'apple', 'banana']
+# [('Meena', 30, 70000), ('Ravi', 25, 85000), ('Asha', 30, 90000)]
+# [('Ravi', 25, 85000), ('Asha', 30, 90000), ('Meena', 30, 70000)]
+# ['c', 'b', 'a'] [3, 2, 1]
+# [0, 0, 0]
+# [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
+# [[1, 0, 0], [0, 0, 0], [0, 0, 0]]
 # 3 2
 # TypeError: 'tuple' object does not support item assignment
 # <class 'int'> <class 'tuple'> <class 'tuple'>
