@@ -144,3 +144,14 @@ try:
 except TypeError as e:
     print("TypeError:", e)
 
+# 3 2
+# TypeError: 'tuple' object does not support item assignment
+# <class 'int'> <class 'tuple'> <class 'tuple'>
+# 3 4
+# 2 1
+# 1 [2, 3, 4] 5
+# Ravi 85000
+# (1, [2, 3, 4])
+# Delhi
+# TypeError: unhashable type: 'list'
+
