@@ -26,6 +26,18 @@ print(emp.pop("zzz", "not found")) # pop with a default: no error
 
 ##########
 
+# Explanation:
+
+# d[key] vs d.get(key) is the most important difference in this lesson:
+# emp["salary"] raises a KeyError if the key doesn't exist.
+# emp.get("salary") returns None instead, and emp.get("salary", 0) returns your default, 0.
+# Use [] when the key must exist, so a missing key is a real bug you want to hear about. Use get when a missing key is normal.
+# Adding and updating use the same syntax: emp["salary"] = 90000 adds the key if it's new, or replaces the value if it exists. Keys are unique, so a dict never holds the same key twice.
+# in checks keys, not values. "city" in emp is True, but "Noida" in emp is False, because "Noida" is a value. To search the values, use "Noida" in emp.values(). That check is O(n), because values aren't hashed.
+# Removing: pop(key) removes the key and gives back its value. del d[key] just removes it. pop(key, default) won't raise an error for a missing key.
+
+###############################
+
 scores = {"asha": 88, "ravi": 72, "meena": 95}
 
 for name in scores:                       # keys only
@@ -54,6 +66,13 @@ for name in list(scores):
         del scores[name]
 print(scores)
 
+
+# asha ravi meena 
+# asha=88 ravi=72 meena=95 
+# ['asha', 'ravi', 'meena'] [88, 72, 95]
+# meena 255
+# RuntimeError: dictionary changed size during iteration
+# {'asha': 88, 'meena': 95}
 ##################################
 
 
@@ -142,4 +161,45 @@ print(sorted(yesterday - today))     # dropped since yesterday
 print(sorted(today - yesterday))     # new today
 print(sorted(yesterday ^ today))     # in exactly one
 print({103, 104} <= yesterday, yesterday.isdisjoint({200}))
+
+
+# Ravi
+# None
+# 0
+# KeyError: 'salary'
+# {'name': 'Ravi', 'age': 31, 'city': 'Noida', 'salary': 90000}
+# True False 4
+# Noida {'name': 'Ravi', 'age': 31, 'salary': 90000}
+# {'name': 'Ravi', 'age': 31}
+# not found
+# asha ravi meena 
+# asha=88 ravi=72 meena=95 
+# ['asha', 'ravi', 'meena'] [88, 72, 95]
+# meena 255
+# RuntimeError: dictionary changed size during iteration
+# {'asha': 88, 'meena': 95}
+# {'spark': 3, 'kafka': 2, 'delta': 1}
+# {'delhi': [120, 50], 'noida': [80, 20], 'pune': [30]}
+# {'delhi': 170, 'noida': 100, 'pune': 30}
+# {1: 1, 2: 4, 3: 9, 4: 16}
+# {'kiwi': 40, 'mango': 90}
+# {120: 'apple', 40: 'kiwi', 90: 'mango'}
+# [('kiwi', 40), ('mango', 90), ('apple', 120)]
+# {'apple': 120, 'mango': 90, 'kiwi': 40}
+# {'x': 1, 'y': 20, 'z': 30} {'x': 1, 'y': 20, 'z': 30}
+# {'x': 1, 'y': 20, 'z': 30}
+# {'id': 7, 'name': 'Ravi'}
+# 25
+# TypeError: unhashable type: 'list'
+# {1: 'bool'}
+# <class 'set'> <class 'dict'>
+# 4 True
+# KeyError: 'java'
+# ['kafka', 'python', 'spark', 'sql']
+# [103, 104]
+# [101, 102, 103, 104, 105]
+# [101, 102]
+# [105]
+# [101, 102, 105]
+# True True
 
