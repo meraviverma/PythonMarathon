@@ -50,10 +50,17 @@ def second_largest(num):
     first = None
     second = None
 
-    for i in range(len(num)):
-        first = max(first, num[i])
+    for i in num:
+        if first is None or i > first:
+            first, second = i, first
+        elif i != first and (second is None or i > second):
+            second = i
+    return second
 
 
 if __name__ == "__main__":
     for n in [15, 1, 0]:
         print(n, fizzbuzz(n))
+    tests = [[4, 9, 2, 9, 7], [5, 5], [1], [], [-3, -1, -2], [2, 10, 10, 3]]
+    for t in tests:
+        print(f"{t!r} -> {second_largest(t)!r}")

@@ -9,16 +9,12 @@
     "editor.inlineSuggest.enabled": false,
     "editor.parameterHints.enabled": false,
     "editor.acceptSuggestionOnEnter": "off",
+    "editor.lightbulb.enabled": "off",
     "github.copilot.enable": {
         "*": false
     },
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
-        "editor.formatOnSave": true,
-        "editor.codeActionsOnSave": {
-            "source.fixAll": "explicit",
-            "source.organizeImports": "explicit"
-        },
-    "editor.lightbulb.enabled": "off"
+        "editor.formatOnSave": true
     }
 }
